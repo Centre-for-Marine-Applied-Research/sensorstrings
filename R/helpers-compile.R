@@ -212,7 +212,7 @@ convert_timestamp_to_datetime <- function(dat, parse_orders = NULL) {
 
   if(is.null(parse_orders)) {
     parse_orders <- c(
-      "ymd IMS p", "Ymd IMS p",
+      "ymd IMS p", "Ymd IMS p", "ymd HMS",
       "Ymd HM", "Ymd HMS",
       "dmY HM", "dmY HMS",
       "dmY IM p", "dmY IMS p", "Ymd"
