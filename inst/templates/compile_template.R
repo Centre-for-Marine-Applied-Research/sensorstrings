@@ -66,7 +66,7 @@ st_location <- data.frame(
 )
 
 
-ss_leaflet_station_map(st_location)
+ss_map_stations(st_location)
 
 ss_check_station_radius(st_location)
 ss_check_station_drift(st_location, return_drift = TRUE) # need retrieval coords
