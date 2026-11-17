@@ -138,9 +138,16 @@ ss_ggplot_variables <- function(
   }
   if(!("sensor_depth_at_low_tide_m" %in% colnames(dat))) {
     dat <- mutate(dat, sensor_depth_at_low_tide_m = "")
-  } else {
-    dat <- dat |>
-      ss_convert_depth_to_ordered_factor()
+  }
+  # else {
+  #   dat <- dat |>
+  #     ss_convert_depth_to_ordered_factor()
+  # }
+
+  # convert depth to ordered factor only if it isn't one already
+  # so can maintain color scale between plots with different depths
+  if(!all(class(dat$sensor_depth_at_low_tide_m) == c("ordered", "factor"))) {
+    dat <- dat |> ss_convert_depth_to_ordered_factor()
   }
 
   # plot --------------------------------------------------------------------
