@@ -169,9 +169,7 @@ ss_compile_hobo_data <- function(path,
     hobo_i <- hobo_i |>
       select(contains("Date Time"), contains("DO conc"), contains("Temp")) |>
       rename(timestamp_ = 1) |>
-      convert_timestamp_to_datetime(
-        parse_orders = c("ymd HMS", "Ymd HM", "Ymd HMS")
-      )
+      convert_timestamp_to_datetime()
 
     colnames(hobo_i) <- new_col_names$col_name
 
