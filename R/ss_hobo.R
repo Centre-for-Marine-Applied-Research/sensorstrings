@@ -42,7 +42,8 @@ ss_read_hobo_data <- function(path, file_name = NULL) {
   data.table::fread(
     path,
     skip = "Date",
-    encoding = "UTF-8", data.table = FALSE
+    encoding = "UTF-8",
+    data.table = FALSE
   )
 }
 
