@@ -66,6 +66,9 @@ Imports the water quality metadata tracking sheet, filters for the
 station and date of interest, re-formats into the deployment log format,
 and exports to the Log folder.
 
+string_configuration recorded as "aquahub" in the metadata will be
+converted to "attached to gear" for the log.
+
 ## Examples
 
 ``` r
@@ -81,7 +84,7 @@ ss_create_log_from_metadata(
   deployment_date = "2019-05-30",
   path = system.file("extdata/metadata_tracking_example.xlsx", package = "sensorstrings")
 )
-#> borgles_island_2019-05-30_log.csv exported to /tmp/Rtmpwiu8F0/borgles_island_2019-05-30/log
+#> borgles_island_2019-05-30_log.csv exported to /tmp/Rtmp1g65rv/borgles_island_2019-05-30/log
 
 # the new log can be read with ss_read_log()
 ss_read_log(output_path, parse = FALSE)
