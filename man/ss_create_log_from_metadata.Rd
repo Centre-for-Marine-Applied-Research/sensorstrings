@@ -23,8 +23,8 @@ ss_create_log_from_metadata(
 \item{deployment_date}{Date of deployment as a character string in the format
 "yyyy-mm-dd"}
 
-\item{path}{Path to the metadata tracking sheet (including the file
-name and extension). This must be a .xlsx file.}
+\item{path}{Path to the metadata tracking sheet (including the file name and
+extension). This must be a .xlsx file.}
 
 \item{sheet}{Name of the tab with the deployment information.}
 
@@ -48,6 +48,9 @@ Writes a deployment log from the metadata tracking sheet
 Imports the water quality metadata tracking sheet, filters for the
   station and date of interest, re-formats into the deployment log format,
   and exports to the Log folder.
+
+  string_configuration recorded as "aquahub" in the metadata will be
+  converted to "attached to gear" for the log.
 }
 \examples{
 # The default (path = NULL) reads the metadata tracking sheet from the CMAR R

@@ -4,8 +4,11 @@
 #'   station and date of interest, re-formats into the deployment log format,
 #'   and exports to the Log folder.
 #'
-#' @param path Path to the metadata tracking sheet (including the file
-#'   name and extension). This must be a .xlsx file.
+#'   string_configuration recorded as "aquahub" in the metadata will be
+#'   converted to "attached to gear" for the log.
+#'
+#' @param path Path to the metadata tracking sheet (including the file name and
+#'   extension). This must be a .xlsx file.
 #'
 #' @param sheet Name of the tab with the deployment information.
 #'
@@ -119,6 +122,19 @@ ss_create_log_from_metadata <- function(
       deployment_date == !!as_date(deployment_date)
     )
 
+  if(any(dat$string_configuration == "aquahub")) {
+
+    message("Configuration of `aquahub` detetected in metadata.
+              This will be converted to `attached to gear`")
+
+    dat <- dat |>
+      mutate(
+        string_configuration = if_else(
+          string_configuration == "aquahub", "attached to gear",
+          string_configuration)
+      )
+  }
+
   if (nrow(dat) == 0) {
     stop(
       paste("No rows found in metadata for << ", station, deployment_date, " >>")
@@ -130,31 +146,6 @@ ss_create_log_from_metadata <- function(
   } else {
     message("No _ddm columns to convert to dd")
   }
-
-  # dat <- dat |>
-  #   ss_convert_coords_from_ddm_to_dd()
-    # mutate(
-    #   deployment_latitude = if_else(
-    #     is.na(deployment_latitude),
-    #     ss_convert_coords_from_ddm_to_dd(deployment_latitude_n_ddm),
-    #     deployment_latitude
-    #   ),
-    #   deployment_longitude = if_else(
-    #     is.na(deployment_longitude),
-    #     ss_convert_coords_from_ddm_to_dd(deployment_longitude_w_ddm, west = TRUE),
-    #     deployment_longitude
-    #   ),
-    #   retrieval_latitude = if_else(
-    #     is.na(retrieval_latitude),
-    #     ss_convert_coords_from_ddm_to_dd(retrieval_latitude_n_ddm),
-    #     retrieval_latitude
-    #   ),
-    #   retrieval_longitude = if_else(
-    #     is.na(retrieval_longitude),
-    #     ss_convert_coords_from_ddm_to_dd(retrieval_longitude_w_ddm, west = TRUE),
-    #     retrieval_longitude
-    #   )
-    # )
 
   # make log
   log <- dat |>
