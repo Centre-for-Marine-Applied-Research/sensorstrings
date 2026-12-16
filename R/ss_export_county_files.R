@@ -44,9 +44,6 @@
 #'
 #' unlink(list.files(tempdir(), pattern = "halifax", full.names = TRUE))
 
-
-
-
 ss_export_county_files <- function(
     dat,
     county = "",
