@@ -168,7 +168,8 @@ get_xaxis_breaks <- function(dat){
 create_variable_labels <- function(dat, new_line = FALSE) {
 
  dat <- dat |>
-    left_join(ss_vars, by = "variable")
+   left_join(ss_vars, by = "variable") |>
+   select(-c(report_entry, ylims_min, ylims_max))
 
  if(isTRUE(new_line)) {
    dat <- dat |>
@@ -235,3 +236,33 @@ check_ylims <- function(standard_ylims, ylims) {
   invisible(NULL)
 }
 
+#' Assign segment labels whenever data gap exceeds a given threshold.
+#'
+#' Used to assign gaps so geom_line will not draw a straight line between
+#' observations at the beginning and end of a large data gap.
+#'
+#' @param dat Data frame with columns variable, sensor_depth_at_low_tide_m, and
+#'   timestamp_.
+#'
+#' @param gap_length_mins Numeric value. For gaps greater than this value (in
+#'   minutes), a line will not connect the observations at the start and end of
+#'   the gap.
+#'
+#' @importFrom dplyr arrange coalesce group_by mutate ungroup
+#'
+#' @returns Returns dat with two extra columns: time_diff_mins and segment_id
+
+assign_segment_ids <- function(dat, gap_length_mins = 90) {
+  dat |>
+    arrange(variable, sensor_depth_at_low_tide_m, timestamp_) |>
+    group_by(variable, sensor_depth_at_low_tide_m) |>
+    mutate(
+      time_diff_mins = as.numeric(
+        difftime(timestamp_, dplyr::lag(timestamp_), units = "mins")
+      ),
+      segment_id = cumsum(
+        coalesce(time_diff_mins > gap_length_mins, FALSE)
+      )
+    ) |>
+    ungroup()
+}

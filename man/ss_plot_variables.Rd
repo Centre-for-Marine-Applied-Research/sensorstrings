@@ -7,6 +7,8 @@
 ss_plot_variables(
   dat,
   colour_palette = NULL,
+  geom = "point",
+  gap_length_mins = 90,
   date_breaks_major = NULL,
   date_breaks_minor = NULL,
   date_labels_format = "\%Y-\%m-\%d",
@@ -25,6 +27,13 @@ ss_plot_variables(
 \code{sensor_depth_at_low_tide_m} will be mapped. Default is
 \code{rev(viridis(6, option = "D"))}.}
 
+\item{geom}{Character indicating which ggplot geom to use. Either "point" or
+"line".}
+
+\item{gap_length_mins}{Numeric value. For geom = "line" only. For gaps
+greater than this value (in minutes), a line will not connect the
+observations at the start and end of the gap.}
+
 \item{date_breaks_major}{Intervals for major breaks. Default is selected by
 \code{get_xaxis_breaks()}.}
 
@@ -33,20 +42,20 @@ ss_plot_variables(
 
 \item{date_labels_format}{Format for the date labels. Default is YYYY-mm-dd.}
 
-\item{standard_ylims}{Logical argument indicating whether to use the
-standard y-limits from the controlled vocabulary (e.g., c(60, 160) for
-dissolved oxygen (\% saturation), c(7.5, 8.5) for pH, and c(25, 34) for
-salinity). If \code{FALSE}, the y-limits are set to the \code{ggplot}
-default. Variables without standard limits (e.g., temperature) always use
-the \code{ggplot} default. Default is \code{TRUE}.}
+\item{standard_ylims}{Logical argument indicating whether to use the standard
+y-limits from the controlled vocabulary (e.g., c(60, 160) for dissolved
+oxygen (\% saturation), c(7.5, 8.5) for pH, and c(25, 34) for salinity). If
+\code{FALSE}, the y-limits are set to the \code{ggplot} default. Variables
+without standard limits (e.g., temperature) always use the \code{ggplot}
+default. Default is \code{TRUE}.}
 
 \item{ylims}{Optional named list of custom y-limits. Each name must be a
 variable name (e.g., \code{"ph_ph"}) and each value a numeric vector of
-length 2. Use \code{NA} for one end to let \code{ggplot} choose it
-(e.g., \code{c(0, NA)}), or \code{NULL} to use the \code{ggplot}
-default for that variable. Custom limits replace the limits chosen by
-\code{standard_ylims} for the named variables only. Variables that are
-not in \code{dat} are ignored. Default is \code{ylims = NULL}.}
+length 2. Use \code{NA} for one end to let \code{ggplot} choose it (e.g.,
+\code{c(0, NA)}), or \code{NULL} to use the \code{ggplot} default for that
+variable. Custom limits replace the limits chosen by \code{standard_ylims}
+for the named variables only. Variables that are not in \code{dat} are
+ignored. Default is \code{ylims = NULL}.}
 
 \item{yaxis_newline}{Logical argument indicating whether the units in the
 y-axis label should be on a new line. Default is \code{FALSE}.}

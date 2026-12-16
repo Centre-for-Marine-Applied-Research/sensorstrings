@@ -5,6 +5,13 @@
 #'
 #' @param dat Water Quality data in long or wide format.
 #'
+#' @param geom Character indicating which ggplot geom to use. Either "point" or
+#'   "line".
+#'
+#' @param gap_length_mins Numeric value. For geom = "line" only. For gaps
+#'   greater than this value (in minutes), a line will not connect the
+#'   observations at the start and end of the gap.
+#'
 #' @param colour_palette  Colour palette of hex colours onto which
 #'   \code{sensor_depth_at_low_tide_m} will be mapped. Default is
 #'   \code{rev(viridis(6, option = "D"))}.
@@ -17,20 +24,20 @@
 #'
 #' @param date_labels_format Format for the date labels. Default is YYYY-mm-dd.
 #'
-#' @param standard_ylims Logical argument indicating whether to use the
-#'   standard y-limits from the controlled vocabulary (e.g., c(60, 160) for
-#'   dissolved oxygen (\% saturation), c(7.5, 8.5) for pH, and c(25, 34) for
-#'   salinity). If \code{FALSE}, the y-limits are set to the \code{ggplot}
-#'   default. Variables without standard limits (e.g., temperature) always use
-#'   the \code{ggplot} default. Default is \code{TRUE}.
+#' @param standard_ylims Logical argument indicating whether to use the standard
+#'   y-limits from the controlled vocabulary (e.g., c(60, 160) for dissolved
+#'   oxygen (\% saturation), c(7.5, 8.5) for pH, and c(25, 34) for salinity). If
+#'   \code{FALSE}, the y-limits are set to the \code{ggplot} default. Variables
+#'   without standard limits (e.g., temperature) always use the \code{ggplot}
+#'   default. Default is \code{TRUE}.
 #'
 #' @param ylims Optional named list of custom y-limits. Each name must be a
 #'   variable name (e.g., \code{"ph_ph"}) and each value a numeric vector of
-#'   length 2. Use \code{NA} for one end to let \code{ggplot} choose it
-#'   (e.g., \code{c(0, NA)}), or \code{NULL} to use the \code{ggplot}
-#'   default for that variable. Custom limits replace the limits chosen by
-#'   \code{standard_ylims} for the named variables only. Variables that are
-#'   not in \code{dat} are ignored. Default is \code{ylims = NULL}.
+#'   length 2. Use \code{NA} for one end to let \code{ggplot} choose it (e.g.,
+#'   \code{c(0, NA)}), or \code{NULL} to use the \code{ggplot} default for that
+#'   variable. Custom limits replace the limits chosen by \code{standard_ylims}
+#'   for the named variables only. Variables that are not in \code{dat} are
+#'   ignored. Default is \code{ylims = NULL}.
 #'
 #' @param yaxis_newline Logical argument indicating whether the units in the
 #'   y-axis label should be on a new line. Default is \code{FALSE}.
@@ -47,10 +54,11 @@
 #' @return Returns a patchwork object, a single figure with the plots for each
 #'   variable in \code{dat} stacked in a column.
 #'
-#' @importFrom dplyr any_of filter select
+#' @importFrom dplyr any_of lag filter select
 #' @importFrom patchwork wrap_plots
-#' @importFrom ggplot2 aes geom_point ggplot guides labs scale_x_datetime scale_y_continuous theme theme_light
+#' @importFrom ggplot2 aes geom_line geom_point ggplot guides labs scale_x_datetime scale_y_continuous theme theme_light
 #' @importFrom viridis viridis
+#' @importFrom tidyr complete
 #'
 #' @export
 #' @examples
@@ -73,6 +81,9 @@ ss_plot_variables <- function(
     dat,
     colour_palette = NULL,
 
+    geom = "point",
+    gap_length_mins = 90,
+
     date_breaks_major = NULL,
     date_breaks_minor = NULL,
     date_labels_format = "%Y-%m-%d",
@@ -87,6 +98,8 @@ ss_plot_variables <- function(
     legend_name = "Depth (m)",
     legend_position = "right"
 ){
+
+  geom <- match.arg(geom, c("point", "line"))
 
   check_ylims(standard_ylims, ylims)
 
@@ -107,6 +120,11 @@ ss_plot_variables <- function(
     ss_convert_depth_to_ordered_factor() |>
     create_variable_labels(new_line = yaxis_newline) |>
     rename(timestamp_ = contains("timestamp"))
+
+  if(geom == "line") {
+    dat <- dat |>
+      assign_segment_ids()
+  }
 
   # Common plot elements ----------------------------------------------------
   #  x-axis
@@ -180,8 +198,20 @@ ss_plot_variables <- function(
     # plot var.i
     plot_i <- ggplot(
       dat_i, aes(x = timestamp_, y = value, colour = sensor_depth_at_low_tide_m)
-    ) +
-      geom_point(size = 0.25, alpha = alpha, show.legend = TRUE) +
+    )
+
+    if(geom == "point") {
+      plot_i <- plot_i +
+        geom_point(size = 0.25, alpha = alpha, show.legend = TRUE)
+    }
+    if(geom == "line") {
+      plot_i <- plot_i +
+        geom_line(
+          aes(group = interaction(variable, sensor_depth_at_low_tide_m, segment_id)),
+          alpha = alpha, show.legend = TRUE)
+    }
+
+    plot_i <- plot_i +
       scale_y_continuous(name = y_lab, limits = y_limits) +
       string_colour_scale +
       x_axis_date +
