@@ -418,6 +418,12 @@ ss_parse_log <- function(
       config <- config[1]
     }
 
+    if (config == "aquahub") {
+      config <- "attached to gear"
+      message("Configuration of `aquahub` detetected in the log.
+              This will be converted to `attached to gear`")
+    }
+
     if (!(config %in% config_options)) {
       warning("<< ", config, " >> is not an accepted sensor string configuration")
     }
