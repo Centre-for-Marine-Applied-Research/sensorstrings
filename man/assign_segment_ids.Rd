@@ -4,7 +4,7 @@
 \alias{assign_segment_ids}
 \title{Assign segment labels whenever data gap exceeds a given threshold.}
 \usage{
-assign_segment_ids(dat, gap_length_mins)
+assign_segment_ids(dat, gap_length_mins = 90)
 }
 \arguments{
 \item{dat}{Data frame with columns variable, sensor_depth_at_low_tide_m, and
