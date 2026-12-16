@@ -9,7 +9,7 @@ ss_ggplot_variables() to work with those functions."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">sensorstrings</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,8 @@ ss_ggplot_variables() to work with those functions."></head><body>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">ss_plot_variables</span><span class="op">(</span></span>
 <span>  <span class="va">dat</span>,</span>
 <span>  colour_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  geom <span class="op">=</span> <span class="st">"point"</span>,</span>
+<span>  gap_length_mins <span class="op">=</span> <span class="fl">90</span>,</span>
 <span>  date_breaks_major <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  date_breaks_minor <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  date_labels_format <span class="op">=</span> <span class="st">"%Y-%m-%d"</span>,</span>
@@ -71,6 +73,17 @@ ss_ggplot_variables() to work with those functions."></head><body>
 <code>rev(viridis(6, option = "D"))</code>.</p></dd>
 
 
+<dt id="arg-geom">geom<a class="anchor" aria-label="anchor" href="#arg-geom"></a></dt>
+<dd><p>Character indicating which ggplot geom to use. Either "point" or
+"line".</p></dd>
+
+
+<dt id="arg-gap-length-mins">gap_length_mins<a class="anchor" aria-label="anchor" href="#arg-gap-length-mins"></a></dt>
+<dd><p>Numeric value. For geom = "line" only. For gaps
+greater than this value (in minutes), a line will not connect the
+observations at the start and end of the gap.</p></dd>
+
+
 <dt id="arg-date-breaks-major">date_breaks_major<a class="anchor" aria-label="anchor" href="#arg-date-breaks-major"></a></dt>
 <dd><p>Intervals for major breaks. Default is selected by
 <code>get_xaxis_breaks()</code>.</p></dd>
@@ -86,22 +99,22 @@ ss_ggplot_variables() to work with those functions."></head><body>
 
 
 <dt id="arg-standard-ylims">standard_ylims<a class="anchor" aria-label="anchor" href="#arg-standard-ylims"></a></dt>
-<dd><p>Logical argument indicating whether to use the
-standard y-limits from the controlled vocabulary (e.g., c(60, 160) for
-dissolved oxygen (% saturation), c(7.5, 8.5) for pH, and c(25, 34) for
-salinity). If <code>FALSE</code>, the y-limits are set to the <code>ggplot</code>
-default. Variables without standard limits (e.g., temperature) always use
-the <code>ggplot</code> default. Default is <code>TRUE</code>.</p></dd>
+<dd><p>Logical argument indicating whether to use the standard
+y-limits from the controlled vocabulary (e.g., c(60, 160) for dissolved
+oxygen (% saturation), c(7.5, 8.5) for pH, and c(25, 34) for salinity). If
+<code>FALSE</code>, the y-limits are set to the <code>ggplot</code> default. Variables
+without standard limits (e.g., temperature) always use the <code>ggplot</code>
+default. Default is <code>TRUE</code>.</p></dd>
 
 
 <dt id="arg-ylims">ylims<a class="anchor" aria-label="anchor" href="#arg-ylims"></a></dt>
 <dd><p>Optional named list of custom y-limits. Each name must be a
 variable name (e.g., <code>"ph_ph"</code>) and each value a numeric vector of
-length 2. Use <code>NA</code> for one end to let <code>ggplot</code> choose it
-(e.g., <code>c(0, NA)</code>), or <code>NULL</code> to use the <code>ggplot</code>
-default for that variable. Custom limits replace the limits chosen by
-<code>standard_ylims</code> for the named variables only. Variables that are
-not in <code>dat</code> are ignored. Default is <code>ylims = NULL</code>.</p></dd>
+length 2. Use <code>NA</code> for one end to let <code>ggplot</code> choose it (e.g.,
+<code>c(0, NA)</code>), or <code>NULL</code> to use the <code>ggplot</code> default for that
+variable. Custom limits replace the limits chosen by <code>standard_ylims</code>
+for the named variables only. Variables that are not in <code>dat</code> are
+ignored. Default is <code>ylims = NULL</code>.</p></dd>
 
 
 <dt id="arg-yaxis-newline">yaxis_newline<a class="anchor" aria-label="anchor" href="#arg-yaxis-newline"></a></dt>

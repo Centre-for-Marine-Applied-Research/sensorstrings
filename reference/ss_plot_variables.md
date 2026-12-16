@@ -10,6 +10,8 @@ to work with those functions.
 ss_plot_variables(
   dat,
   colour_palette = NULL,
+  geom = "point",
+  gap_length_mins = 90,
   date_breaks_major = NULL,
   date_breaks_minor = NULL,
   date_labels_format = "%Y-%m-%d",
@@ -32,6 +34,17 @@ ss_plot_variables(
 
   Colour palette of hex colours onto which `sensor_depth_at_low_tide_m`
   will be mapped. Default is `rev(viridis(6, option = "D"))`.
+
+- geom:
+
+  Character indicating which ggplot geom to use. Either "point" or
+  "line".
+
+- gap_length_mins:
+
+  Numeric value. For geom = "line" only. For gaps greater than this
+  value (in minutes), a line will not connect the observations at the
+  start and end of the gap.
 
 - date_breaks_major:
 

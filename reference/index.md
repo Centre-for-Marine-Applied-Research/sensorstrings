@@ -2,6 +2,8 @@
 
 ## All functions
 
+- [`assign_segment_ids()`](https://centre-for-marine-applied-research.github.io/sensorstrings/reference/assign_segment_ids.md)
+  : Assign segment labels whenever data gap exceeds a given threshold.
 - [`ss_check_station_drift()`](https://centre-for-marine-applied-research.github.io/sensorstrings/reference/ss_check_station_drift.md)
   : Check station deployment and retrieval locations are within
   acceptable distance
