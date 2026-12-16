@@ -23,10 +23,10 @@ utils::globalVariables(
     "Record Number",
 
     # "do_percent_saturation",
-   # "dissolved_oxygen_percent_saturation",
+    # "dissolved_oxygen_percent_saturation",
     "temperature_degree_c",
     "sensor_depth_at_low_tide_m",
-   # "sensor_depth_measured_m",
+    # "sensor_depth_measured_m",
 
     # ss_compile_vemco_date
     "Description",
@@ -58,6 +58,8 @@ utils::globalVariables(
     "variable_label",
     "label_new_line",
     "label_no_new_line",
+    "ylims_max",
+    "ylims_min",
 
     # ss_generate_depl_filepath
     "depl_date",
@@ -73,6 +75,7 @@ utils::globalVariables(
     # ss_write_report_table
     "Deployment Date",
     "Retrieval Date",
+    #"Configuration",
     "Latitude",
     "Longitude",
     "Station",
@@ -113,10 +116,15 @@ utils::globalVariables(
     "secondary_buoy_type",
     "vr2ar_lug_height_above_seafloor_m",
 
-   # ss_create_log_from_metadata
-   "retrieval_date",
-   "deployment_latitude",
-   "deployment_longitude",
-   "sensor_depth_m"
+    # ss_create_log_from_metadata
+    "retrieval_date",
+    "deployment_latitude",
+    "deployment_longitude",
+    "sensor_depth_m",
+
+    # ss_plot_variables
+    "gap_length_mins",
+    "segment_id",
+    "time_diff_mins"
   )
 )
