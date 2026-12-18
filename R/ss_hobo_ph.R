@@ -118,29 +118,40 @@ ss_compile_hobo_ph_data <- function(path,
     hobo_i <- hobo_i |>
       select(contains("Date"), contains("pH"), contains("Temp")) |>
       rename(timestamp_ = 1) |>
-      convert_timestamp_to_datetime(parse_orders = c("mdY HMS", "Ymd HMS", "Ymd"))
+      convert_timestamp_to_datetime(
+        parse_orders = c("mdY HMS", "Ymd HMS", "Ymd")
+      )
 
+    # this renames the timestamp column to timestamp_<< tz >>
     colnames(hobo_i) <- new_col_names$col_name
 
-    # could combine these if statements
-    if(tz_i$units == "ast/adt") {
+    if(tz_i$units %in% c("ast/adt", "adt/ast", "adt")) {
       hobo_i <- hobo_i |>
+        rename(timestamp_ = contains("timestamp")) |>
         mutate(
-          timestamp_at = force_tz(`timestamp_ast/adt`, tzone = "America/Halifax"),
+          timestamp_at = force_tz(timestamp_, tzone = "America/Halifax"),
           timestamp_utc = with_tz(timestamp_at, tzone = "UTC")
         ) |>
         select(timestamp_utc, ph_ph, temperature_degree_c)
     }
 
-    if(tz_i$units == "adt") {
-      hobo_i <- hobo_i |>
-        mutate(
-          timestamp_at = force_tz(timestamp_adt, tzone = "America/Halifax"),
-          timestamp_utc = with_tz(timestamp_at, tzone = "UTC")
-        ) |>
-        select(timestamp_utc, ph_ph, temperature_degree_c)
-    }
-
+    # if(tz_i$units == "adt/ast") {
+    #   hobo_i <- hobo_i |>
+    #     mutate(
+    #       timestamp_at = force_tz(`timestamp_adt/ast`, tzone = "America/Halifax"),
+    #       timestamp_utc = with_tz(timestamp_at, tzone = "UTC")
+    #     ) |>
+    #     select(timestamp_utc, ph_ph, temperature_degree_c)
+    # }
+    #
+    # if(tz_i$units == "adt") {
+    #   hobo_i <- hobo_i |>
+    #     mutate(
+    #       timestamp_at = force_tz(timestamp_adt, tzone = "America/Halifax"),
+    #       timestamp_utc = with_tz(timestamp_at, tzone = "UTC")
+    #     ) |>
+    #     select(timestamp_utc, ph_ph, temperature_degree_c)
+    # }
 
     # add other useful columns and re-order ------------------------------------------------
 
