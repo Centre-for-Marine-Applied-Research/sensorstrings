@@ -48,12 +48,12 @@ template <- ss_create_template(
 )
 #> Created '.R' file
 #> '.R' contents copied
-#> Template created in /tmp/Rtmp1g65rv
+#> Template created in /tmp/Rtmp3w1FME
 
 head(readLines(template), 20)
-#>  [1] "# DATE: 2026-12-16"                                                                  
+#>  [1] "# DATE: 2026-12-18"                                                                  
 #>  [2] "# NAME: DD"                                                                          
-#>  [3] "# sensorstrings VERSION: 2.0.10"                                                     
+#>  [3] "# sensorstrings VERSION: 2.0.11"                                                     
 #>  [4] ""                                                                                    
 #>  [5] "# Template for compiling & formatting data extracted from a sensor string deployment"
 #>  [6] "# Exports compiled data as an rds file in the specified folder"                      
@@ -77,7 +77,7 @@ ss_create_template(
   station = "Borgles Island", depl_date = "2019-05-30", path = tempdir()
 )
 #> Warning: New template was not generated.
-#> File already exists: /tmp/Rtmp1g65rv/compile_borgles_island_2019-05-30.R
+#> File already exists: /tmp/Rtmp3w1FME/compile_borgles_island_2019-05-30.R
 
 unlink(template)
 ```
