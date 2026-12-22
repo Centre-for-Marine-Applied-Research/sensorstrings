@@ -24,7 +24,7 @@ ss_map_stations <- function(dat) {
   rlang::check_installed("leaflet", reason = "to use `ss_map_stations()`.")
 
   leaflet::leaflet(dat) |>
-    leaflet::addProviderTiles("Esri.OceanBasemap") |>
+    leaflet::addProviderTiles(provider = "Esri.WorldImagery") |>
     leaflet::addCircleMarkers(
       data = dat,
       lng = ~longitude, lat = ~latitude, label = ~station,
